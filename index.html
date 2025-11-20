@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="3600*24">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendriers - Semeru Fayat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      text-align: center;
+    }
+    header {
+      background-color: #003366;
+      padding: 20px;
+    }
+    header img {
+      max-height: 200px; /* Logo plus grand pour TV */
+    }
+    h1 {
+      color: #003366;
+      margin-top: 20px;
+      font-size: 2.5em;
+    }
+    #timer {
+      font-size: 2em;
+      color: #ff6600;
+      margin-top: 10px;
+    }
+    .calendars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 20px;
+    }
+    .calendar {
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 99vw;   /* Largeur adaptée à un écran TV */
+      height: 75vh;  /* Hauteur adaptée à un écran TV */
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .calendar h3 {
+      font-size: 1.8em; /* Titres plus lisibles sur TV */
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      zoom: 2; /* Agrandit le contenu si nécessaire */
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://www.ekidenvdascq.fr/wp-content/uploads/2017/12/Semeru.png" alt="Logo Semeru Fayat">
+  </header>
+
+  <h1 id="titre"></h1>
+  <div id="timer"></div> <!-- Timer ajouté ici -->
+
+  <script>
+    // Affichage du mois et année
+    const mois = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+    const date = new Date();
+    const moisActuel = mois[date.getMonth()];
+    const anneeActuelle = date.getFullYear();
+    document.getElementById("titre").textContent = `Calendriers Semeru – ${moisActuel} ${anneeActuelle}`;
+
+    // Timer dynamique
+    let duree = 3600*24; // durée du timer en secondes
+    const timerDiv = document.getElementById("timer");
+
+    
+function formatTime(seconds) {
+  const hrs = Math.floor(seconds / 3600);
+  const min = Math.floor((seconds % 3600) / 60);
+  const sec = seconds % 60;
+  return `${hrs.toString().padStart(2, '0')} : ${min.toString().padStart(2, '0')} : ${sec.toString().padStart(2, '0')}`;
+}
+
+
+    function updateTimer() {
+      if (duree >= 0) {
+        timerDiv.textContent = `Rafraîchissement dans : ${formatTime(duree)}`;
+        duree--;
+      } else {
+        timerDiv.textContent = "Temps écoulé !";
+        clearInterval(timerInterval);
+      }
+    }
+
+    updateTimer(); // Affiche immédiatement le timer
+    const timerInterval = setInterval(updateTimer, 1000);
+  </script>
+
+     <div class="calendar" style="border-top: 10px solid orange;">
+      <h3 style="color:orange;">Planning Bureau</h3>
+      <iframe src="https://outlook.office365.com/owa/calendar/51d01d1c6a5842e6a86d18d356d17bd3@semeru.fayat.com/098e40b00e344e2c99d0118da407dac56468318262179662441/calendar.html" loading="lazy"></iframe>
+    </div>
+      </div>
+
+</body>
+</html>
